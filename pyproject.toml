@@ -1,0 +1,26 @@
+[project]
+name = "cs572-project"
+version = "0.1.0"
+readme = "README.md"
+authors = [
+    { name = "SBodenhemier", email = "swb79@nau.edu" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "ijson>=3.6.0",
+    "kagglehub>=1.0.3",
+    "pandas>=3.1.1",
+]
+
+[project.scripts]
+main = "cs572_project.main:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+]
