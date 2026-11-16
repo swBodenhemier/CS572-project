@@ -224,3 +224,7 @@ __marimo__/
 
 # datasets
 data/*
+
+/results/
+/results_v2/*.npy
+/results_v2/*.pt
