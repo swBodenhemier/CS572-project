@@ -228,3 +228,5 @@ data/*
 /results/
 /results_v2/*.npy
 /results_v2/*.pt
+/results_v3/*.npy
+/results_v3/*.pt
