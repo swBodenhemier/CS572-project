@@ -1,24 +1,20 @@
 from __future__ import annotations
 
-import copy
 from collections import defaultdict
 
-import matplotlib
+import hdbscan
 import numpy as np
-from matplotlib import pyplot as plt
 from sklearn.cluster import KMeans
 from sklearn.mixture import GaussianMixture
 from sklearn.neighbors import NearestNeighbors
 
 from cs572_project.experiment_v2 import collab_index
 
-matplotlib.use("Agg")
-
 
 def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
     k = 10
     weight = 0.5
-    models = ("KNN", "KMeans", "GMM")
+    models = ("KNN", "KMeans", "GMM", "HDBScan")
 
     def norm(scores, exclude):
         scores = {
@@ -46,6 +42,14 @@ def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
     # Audio cluster models
     km = KMeans(n_clusters=n_clusters, random_state=seed, n_init=10).fit(x)
     gmm = GaussianMixture(n_components=n_clusters, random_state=seed).fit(x)
+    hdb = hdbscan.HDBSCAN(
+        min_cluster_size=n_clusters,
+        min_samples=None,
+        metric="euclidean",
+    ).fit(x)
+
+    hdb_labels = hdb.labels_
+    hdb_probs = hdb.probabilities_
 
     cluster_labels = km.labels_
     gmm_probs = gmm.predict_proba(x)
@@ -72,7 +76,7 @@ def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
             for item, distance in zip(row, row_distances):
                 audio_knn[int(item)] += max(0.0, 1.0 - float(distance))
 
-        # KMeans score: give candidates the share of seed songs in their cluster.
+        # KMeans score
         seed_cluster_counts = defaultdict(int)
         for s in seeds:
             seed_cluster_counts[cluster_labels[s]] += 1
@@ -83,13 +87,33 @@ def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
             if i not in exclude
         }
 
-        # GMM score: average posterior overlap with the observed songs.
+        # GMM score
         seed_probs = gmm_probs[seeds].mean(axis=0)
         audio_gmm = {
             i: float(np.dot(gmm_probs[i], seed_probs))
             for i in range(len(x))
             if i not in exclude
         }
+
+        seed_cluster_support = defaultdict(float)
+
+        # HDBScan score
+        for s in seeds:
+            label = hdb_labels[s]
+            if label != -1:
+                seed_cluster_support[label] += float(hdb_probs[s])
+
+        total_support = sum(seed_cluster_support.values())
+
+        audio_hdbscan = {}
+        if total_support > 0:
+            for i, label in enumerate(hdb_labels):
+                if i not in exclude and label != -1 and seed_cluster_support[label] > 0:
+                    audio_hdbscan[i] = (
+                        float(hdb_probs[i])
+                        * seed_cluster_support[label]
+                        / total_support
+                    )
 
         # Existing collaborative scoring remains the KNN-style baseline.
         collab_scores = defaultdict(float)
@@ -101,6 +125,7 @@ def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
             "KNN": norm(audio_knn, exclude),
             "KMeans": norm(audio_kmeans, exclude),
             "GMM": norm(audio_gmm, exclude),
+            "HDBScan": norm(audio_hdbscan, exclude),
         }
         collab_scores = norm(collab_scores, exclude)
 
@@ -142,51 +167,3 @@ def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
             }
 
     return out
-
-
-def plot_results_v3(out, folder):
-    out = copy.deepcopy(out)
-    for rec in out["experiments"].values():
-        rec["loss"] = [float("nan")]
-
-    folder.mkdir(parents=True, exist_ok=True)
-
-    def save(name):
-        plt.tight_layout()
-        plt.savefig(folder / name, dpi=180, bbox_inches="tight")
-        plt.close()
-
-    for subset, record in out["experiments"].items():
-        loss = record["loss"]
-        plt.figure(figsize=(7, 4))
-        plt.plot(range(1, len(loss) + 1), loss, marker="o")
-        plt.xlabel("Epoch")
-        plt.ylabel("Contrastive loss")
-        plt.title(f"{subset}: training loss")
-        save(f"{subset}_loss.png")
-
-        fig, ax = plt.subplots(figsize=(8, 4))
-        names = ["audio", "collaborative", "hybrid"]
-        rep = ["raw", "pca", "learned"]
-        width = 0.25
-        for i, r in enumerate(rep):
-            vals = [record["standard"][r][m]["hit_rate_at_10"] * 100 for m in names]
-            ax.bar(np.arange(3) + (i - 1) * width, vals, width, label=r)
-        ax.set_xticks(range(3), names)
-        ax.set_ylabel("Hit Rate@10 (%)")
-        ax.set_title(f"{subset}: test playlist completion")
-        ax.legend()
-        save(f"{subset}_hit_rate.png")
-
-        fig, ax = plt.subplots(figsize=(7, 4))
-        for r in ["raw", "learned"]:
-            v = record["cold_start"][r]["audio"]["hit_rate_at_10"]
-            ax.bar(r, 100 * v if v is not None else 0)
-        ax.set_ylabel("Hit Rate@10 (%)")
-        ax.set_title(f"{subset}: cold-start, held-out candidates only")
-        save(f"{subset}_cold_start.png")
-
-    for rec in out["experiments"].values():
-        rec["loss"] = []
-    for f in folder.glob("*_loss.png"):
-        f.unlink()

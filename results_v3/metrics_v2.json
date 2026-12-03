@@ -46,6 +46,12 @@
               "recall_at_10": 0.0028750229531963275,
               "precision_at_10": 0.003500000000000001,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.008333333333333333,
+              "recall_at_10": 0.0007045940170940172,
+              "precision_at_10": 0.0008333333333333334,
+              "n_test_playlists": 600
             }
           },
           "collaborative": {
@@ -74,6 +80,12 @@
               "recall_at_10": 0.14604877645860617,
               "precision_at_10": 0.1825,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.8533333333333334,
+              "recall_at_10": 0.16450927917684885,
+              "precision_at_10": 0.20616666666666666,
+              "n_test_playlists": 600
             }
           }
         },
@@ -95,6 +107,12 @@
               "hit_rate_at_10": 0.12,
               "recall_at_10": 0.010463054238789534,
               "precision_at_10": 0.013000000000000001,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.0016666666666666668,
+              "recall_at_10": 0.0001388888888888889,
+              "precision_at_10": 0.0001666666666666667,
               "n_test_playlists": 600
             }
           },
@@ -124,6 +142,74 @@
               "recall_at_10": 0.13768410137334286,
               "precision_at_10": 0.1718333333333333,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.875,
+              "recall_at_10": 0.18042898518033965,
+              "precision_at_10": 0.22633333333333336,
+              "n_test_playlists": 600
+            }
+          }
+        },
+        "umap": {
+          "audio": {
+            "KNN": {
+              "hit_rate_at_10": 0.10833333333333334,
+              "recall_at_10": 0.009473312871339188,
+              "precision_at_10": 0.011333333333333334,
+              "n_test_playlists": 600
+            },
+            "KMeans": {
+              "hit_rate_at_10": 0.075,
+              "recall_at_10": 0.006604535543003036,
+              "precision_at_10": 0.007833333333333333,
+              "n_test_playlists": 600
+            },
+            "GMM": {
+              "hit_rate_at_10": 0.10166666666666667,
+              "recall_at_10": 0.00902824259074259,
+              "precision_at_10": 0.010666666666666668,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.0016666666666666668,
+              "recall_at_10": 0.00015151515151515152,
+              "precision_at_10": 0.0001666666666666667,
+              "n_test_playlists": 600
+            }
+          },
+          "collaborative": {
+            "KNN": {
+              "hit_rate_at_10": 0.9016666666666666,
+              "recall_at_10": 0.21268903296709024,
+              "precision_at_10": 0.2661666666666667,
+              "n_test_playlists": 600
+            }
+          },
+          "hybrid": {
+            "KNN": {
+              "hit_rate_at_10": 0.7983333333333333,
+              "recall_at_10": 0.13144992332085983,
+              "precision_at_10": 0.16333333333333333,
+              "n_test_playlists": 600
+            },
+            "KMeans": {
+              "hit_rate_at_10": 0.77,
+              "recall_at_10": 0.12385500628399235,
+              "precision_at_10": 0.15333333333333332,
+              "n_test_playlists": 600
+            },
+            "GMM": {
+              "hit_rate_at_10": 0.8033333333333333,
+              "recall_at_10": 0.13086728587173635,
+              "precision_at_10": 0.16233333333333333,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.86,
+              "recall_at_10": 0.17650273087908536,
+              "precision_at_10": 0.22183333333333333,
+              "n_test_playlists": 600
             }
           }
         },
@@ -145,6 +231,12 @@
               "hit_rate_at_10": 0.17666666666666667,
               "recall_at_10": 0.015567364209005076,
               "precision_at_10": 0.019833333333333338,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.02,
+              "recall_at_10": 0.001869456931956932,
+              "precision_at_10": 0.0021666666666666666,
               "n_test_playlists": 600
             }
           },
@@ -174,6 +266,12 @@
               "recall_at_10": 0.1550983035855327,
               "precision_at_10": 0.19566666666666668,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.7666666666666667,
+              "recall_at_10": 0.12538637464043811,
+              "precision_at_10": 0.15616666666666668,
+              "n_test_playlists": 600
             }
           }
         }
@@ -198,6 +296,12 @@
               "recall_at_10": 0.008961743505796654,
               "precision_at_10": 0.011333333333333334,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.3016666666666667,
+              "recall_at_10": 0.03076701018296567,
+              "precision_at_10": 0.039,
+              "n_test_playlists": 600
             }
           },
           "collaborative": {
@@ -226,6 +330,12 @@
               "recall_at_10": 0.008961743505796654,
               "precision_at_10": 0.011333333333333334,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.3016666666666667,
+              "recall_at_10": 0.03076701018296567,
+              "precision_at_10": 0.039,
+              "n_test_playlists": 600
             }
           }
         },
@@ -247,6 +357,12 @@
               "hit_rate_at_10": 0.40166666666666667,
               "recall_at_10": 0.044649569333107944,
               "precision_at_10": 0.05583333333333333,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.095,
+              "recall_at_10": 0.00877051210780515,
+              "precision_at_10": 0.010666666666666668,
               "n_test_playlists": 600
             }
           },
@@ -275,6 +391,12 @@
               "hit_rate_at_10": 0.40166666666666667,
               "recall_at_10": 0.044649569333107944,
               "precision_at_10": 0.05583333333333333,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.095,
+              "recall_at_10": 0.00877051210780515,
+              "precision_at_10": 0.010666666666666668,
               "n_test_playlists": 600
             }
           }
@@ -329,6 +451,12 @@
               "recall_at_10": 0.00599468705815455,
               "precision_at_10": 0.007666666666666668,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.008333333333333333,
+              "recall_at_10": 0.0007045940170940172,
+              "precision_at_10": 0.0008333333333333334,
+              "n_test_playlists": 600
             }
           },
           "collaborative": {
@@ -357,6 +485,12 @@
               "recall_at_10": 0.13493462719198013,
               "precision_at_10": 0.16916666666666666,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.805,
+              "recall_at_10": 0.13345633880366853,
+              "precision_at_10": 0.168,
+              "n_test_playlists": 600
             }
           }
         },
@@ -378,6 +512,12 @@
               "hit_rate_at_10": 0.09333333333333334,
               "recall_at_10": 0.007803380171027229,
               "precision_at_10": 0.009833333333333335,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.01,
+              "recall_at_10": 0.000863997113997114,
+              "precision_at_10": 0.0010000000000000002,
               "n_test_playlists": 600
             }
           },
@@ -407,6 +547,74 @@
               "recall_at_10": 0.13235009578198434,
               "precision_at_10": 0.16466666666666668,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.745,
+              "recall_at_10": 0.10399304049923246,
+              "precision_at_10": 0.13,
+              "n_test_playlists": 600
+            }
+          }
+        },
+        "umap": {
+          "audio": {
+            "KNN": {
+              "hit_rate_at_10": 0.10666666666666667,
+              "recall_at_10": 0.009592142843110336,
+              "precision_at_10": 0.011500000000000002,
+              "n_test_playlists": 600
+            },
+            "KMeans": {
+              "hit_rate_at_10": 0.1,
+              "recall_at_10": 0.008637255310049427,
+              "precision_at_10": 0.0105,
+              "n_test_playlists": 600
+            },
+            "GMM": {
+              "hit_rate_at_10": 0.06833333333333333,
+              "recall_at_10": 0.00594336981101687,
+              "precision_at_10": 0.0071666666666666675,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.0016666666666666668,
+              "recall_at_10": 0.00015151515151515152,
+              "precision_at_10": 0.0001666666666666667,
+              "n_test_playlists": 600
+            }
+          },
+          "collaborative": {
+            "KNN": {
+              "hit_rate_at_10": 0.9016666666666666,
+              "recall_at_10": 0.21268903296709024,
+              "precision_at_10": 0.2661666666666667,
+              "n_test_playlists": 600
+            }
+          },
+          "hybrid": {
+            "KNN": {
+              "hit_rate_at_10": 0.7966666666666666,
+              "recall_at_10": 0.1360627037865815,
+              "precision_at_10": 0.1686666666666667,
+              "n_test_playlists": 600
+            },
+            "KMeans": {
+              "hit_rate_at_10": 0.7783333333333333,
+              "recall_at_10": 0.12626686822236355,
+              "precision_at_10": 0.15716666666666668,
+              "n_test_playlists": 600
+            },
+            "GMM": {
+              "hit_rate_at_10": 0.7933333333333333,
+              "recall_at_10": 0.13029924403511867,
+              "precision_at_10": 0.16233333333333333,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.8333333333333334,
+              "recall_at_10": 0.15892838652145927,
+              "precision_at_10": 0.19933333333333333,
+              "n_test_playlists": 600
             }
           }
         },
@@ -428,6 +636,12 @@
               "hit_rate_at_10": 0.25333333333333335,
               "recall_at_10": 0.024420900070861375,
               "precision_at_10": 0.030166666666666668,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.03166666666666667,
+              "recall_at_10": 0.0027306134411397573,
+              "precision_at_10": 0.0033333333333333335,
               "n_test_playlists": 600
             }
           },
@@ -457,6 +671,12 @@
               "recall_at_10": 0.1737321234621931,
               "precision_at_10": 0.21883333333333335,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.395,
+              "recall_at_10": 0.0709935276926376,
+              "precision_at_10": 0.08700000000000001,
+              "n_test_playlists": 600
             }
           }
         }
@@ -481,6 +701,12 @@
               "recall_at_10": 0.013850041928975836,
               "precision_at_10": 0.018500000000000003,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.21666666666666667,
+              "recall_at_10": 0.01977002766410605,
+              "precision_at_10": 0.0245,
+              "n_test_playlists": 600
             }
           },
           "collaborative": {
@@ -509,6 +735,12 @@
               "recall_at_10": 0.013850041928975836,
               "precision_at_10": 0.018500000000000003,
               "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.21666666666666667,
+              "recall_at_10": 0.01977002766410605,
+              "precision_at_10": 0.0245,
+              "n_test_playlists": 600
             }
           }
         },
@@ -530,6 +762,12 @@
               "hit_rate_at_10": 0.41833333333333333,
               "recall_at_10": 0.048581098968738065,
               "precision_at_10": 0.06216666666666666,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.07166666666666667,
+              "recall_at_10": 0.007455992002779927,
+              "precision_at_10": 0.009666666666666667,
               "n_test_playlists": 600
             }
           },
@@ -558,6 +796,12 @@
               "hit_rate_at_10": 0.41833333333333333,
               "recall_at_10": 0.048581098968738065,
               "precision_at_10": 0.06216666666666666,
+              "n_test_playlists": 600
+            },
+            "HDBScan": {
+              "hit_rate_at_10": 0.07166666666666667,
+              "recall_at_10": 0.007455992002779927,
+              "precision_at_10": 0.009666666666666667,
               "n_test_playlists": 600
             }
           }
