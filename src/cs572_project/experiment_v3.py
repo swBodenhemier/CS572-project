@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-import hdbscan
+from sklearn.cluster import HDBSCAN
 import numpy as np
 from sklearn.cluster import KMeans
 from sklearn.mixture import GaussianMixture
@@ -33,16 +33,22 @@ def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
         hits = len(set(ranking) & set(hidden))
         return (float(hits > 0), hits / len(hidden), hits / k)
 
-    x = np.asarray(x, dtype=np.float32)
+    x = np.array(x, dtype=np.float32, copy=True)
     x /= np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-8)
 
+    n_clusters = min(n_clusters, len(x) - 1)
+    if n_clusters < 2:
+        raise ValueError("At least three tracks required")
     # Audio KNN
-    nn = NearestNeighbors(n_neighbors=min(len(x), 200), metric="cosine").fit(x)
+    candidate_ids = np.array(sorted(candidate_filter) if candidate_filter is not None else range(len(x)), dtype=int)
+    if not len(candidate_ids):
+        raise ValueError("Empty candidate catalog")
+    nn = NearestNeighbors(n_neighbors=min(len(candidate_ids), 200), metric="cosine").fit(x[candidate_ids])
 
     # Audio cluster models
     km = KMeans(n_clusters=n_clusters, random_state=seed, n_init=10).fit(x)
     gmm = GaussianMixture(n_components=n_clusters, random_state=seed).fit(x)
-    hdb = hdbscan.HDBSCAN(
+    hdb = HDBSCAN(
         min_cluster_size=n_clusters,
         min_samples=None,
         metric="euclidean",
@@ -74,7 +80,7 @@ def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
         audio_knn = defaultdict(float)
         for row, row_distances in zip(neighbors, distances):
             for item, distance in zip(row, row_distances):
-                audio_knn[int(item)] += max(0.0, 1.0 - float(distance))
+                audio_knn[int(candidate_ids[item])] += max(0.0, 1.0 - float(distance))
 
         # KMeans score
         seed_cluster_counts = defaultdict(int)

@@ -230,3 +230,9 @@ data/*
 /results_v2/*.pt
 /results_v3/*.npy
 /results_v3/*.pt
+.venv/
+data/
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.pyc

@@ -27,7 +27,7 @@ def load_raw(folder, max_playlists, seed):
     assoc = pd.read_csv(folder/'playlist_tracks.csv', usecols=['pid','track_uri'])
     if 'track_uri' not in tracks: raise ValueError('tracks.csv must contain track_uri')
     for df in (tracks,assoc):
-        df['track_uri'] = df['track_uri'].astype(str).str.replace('spotify:track:', '', regex=False).str.strip()
+        df['track_uri'] = df['track_uri'].astype('string').str.replace('spotify:track:', '', regex=False).str.strip()
     tracks = tracks.dropna(subset=['track_uri']).drop_duplicates('track_uri').copy()
     assoc = assoc.dropna().drop_duplicates()
     assoc = assoc[assoc.track_uri.isin(set(tracks.track_uri))]
@@ -95,14 +95,16 @@ def evaluate(x, queries, train, k=10, weight=.5, candidate_filter=None):
     """
     x=np.asarray(x,dtype=np.float32)
     norms=np.maximum(np.linalg.norm(x,axis=1,keepdims=True),1e-8); x=x/norms
-    nn=NearestNeighbors(n_neighbors=min(len(x),200),metric='cosine').fit(x)
+    candidate_ids=np.array(sorted(candidate_filter) if candidate_filter is not None else range(len(x)),dtype=int)
+    if not len(candidate_ids): raise ValueError('Empty candidate catalog')
+    nn=NearestNeighbors(n_neighbors=min(len(candidate_ids),200),metric='cosine').fit(x[candidate_ids])
     collab=collab_index(train)
     scores={name:[] for name in ('audio','collaborative','hybrid')}
     for observed,hidden in queries:
         if not observed or not hidden: continue
         seeds=observed[:30]; distances,neighbors=nn.kneighbors(x[seeds]); a=defaultdict(float); c=defaultdict(float)
         for row,dist in zip(neighbors,distances):
-            for j,d in zip(row,dist): a[int(j)]+=max(0.,1.-float(d))
+            for j,d in zip(row,dist): a[int(candidate_ids[j])]+=max(0.,1.-float(d))
         for s in seeds:
             for j,v in collab.get(s,{}).items(): c[j]+=v
         exclude=set(observed)
