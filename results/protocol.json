@@ -7,6 +7,22 @@
       "test": 600,
       "held": 573,
       "cold_queries": 600
+    },
+    {
+      "seed": 43,
+      "tracks": 2961,
+      "train": 2400,
+      "test": 600,
+      "held": 571,
+      "cold_queries": 600
+    },
+    {
+      "seed": 44,
+      "tracks": 3025,
+      "train": 2400,
+      "test": 600,
+      "held": 569,
+      "cold_queries": 599
     }
   ],
   "transductive": true,
