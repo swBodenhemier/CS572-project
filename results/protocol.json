@@ -1,0 +1,16 @@
+{
+  "runs": [
+    {
+      "seed": 42,
+      "tracks": 2976,
+      "train": 2400,
+      "test": 600,
+      "held": 573,
+      "cold_queries": 600
+    }
+  ],
+  "transductive": true,
+  "umap_enabled": true,
+  "epochs": 10,
+  "clusters": 15
+}

@@ -1,1 +1,0 @@
-Combined saved V2 and V3 standard recommendation tables, not newly executed results. Different test playlist counts and implementations mean the versions are not controlled head-to-head comparisons. Use results_final from a fresh common-protocol run for comparisons.

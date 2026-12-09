@@ -225,11 +225,8 @@ __marimo__/
 # datasets
 data/*
 
-/results/
-/results_v2/*.npy
-/results_v2/*.pt
-/results_v3/*.npy
-/results_v3/*.pt
+/results/*.npy
+/results/*.pt
 .venv/
 data/
 __pycache__/
