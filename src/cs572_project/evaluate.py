@@ -2,16 +2,15 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from sklearn.cluster import HDBSCAN
 import numpy as np
-from sklearn.cluster import KMeans
+from sklearn.cluster import HDBSCAN, KMeans
 from sklearn.mixture import GaussianMixture
 from sklearn.neighbors import NearestNeighbors
 
-from cs572_project.experiment_v2 import collab_index
+from cs572_project.helpers import collab_index
 
 
-def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
+def evaluate(x, queries, train, seed, n_clusters=15, candidate_filter=None):
     k = 10
     weight = 0.5
     models = ("KNN", "KMeans", "GMM", "HDBScan")
@@ -40,10 +39,15 @@ def evaluate_v3(x, queries, train, seed, n_clusters=15, candidate_filter=None):
     if n_clusters < 2:
         raise ValueError("At least three tracks required")
     # Audio KNN
-    candidate_ids = np.array(sorted(candidate_filter) if candidate_filter is not None else range(len(x)), dtype=int)
+    candidate_ids = np.array(
+        sorted(candidate_filter) if candidate_filter is not None else range(len(x)),
+        dtype=int,
+    )
     if not len(candidate_ids):
         raise ValueError("Empty candidate catalog")
-    nn = NearestNeighbors(n_neighbors=min(len(candidate_ids), 200), metric="cosine").fit(x[candidate_ids])
+    nn = NearestNeighbors(
+        n_neighbors=min(len(candidate_ids), 200), metric="cosine"
+    ).fit(x[candidate_ids])
 
     # Audio cluster models
     km = KMeans(n_clusters=n_clusters, random_state=seed, n_init=10).fit(x)
